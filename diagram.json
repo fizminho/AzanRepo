@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Azan Box",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 80,
+      "attrs": { "flashSize": "16" }
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb",
+      "top": 300,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buz",
+      "top": 320,
+      "left": 370,
+      "attrs": { "volume": "1.0" }
+    }
+  ],
+  "connections": [
+    ["esp:GND.1", "bb:bn.1",  "black",  []],
+    ["esp:3V3",   "bb:bp.1",  "red",    []],
+
+    ["esp:43",    "bb:10t",   "orange", []],
+    ["bb:10t",    "buz:+",    "orange", []],
+
+    ["bb:bn.2",   "buz:-",    "black",  []]
+  ],
+  "dependencies": {}
+}
